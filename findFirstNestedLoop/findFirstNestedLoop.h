@@ -12,6 +12,24 @@
 */
 #define NO_NESTED_LOOPS -1
 
+// Проверяет, что фрагмент кода начинается с ключевого слова,
+// за которым не следует символ, являющийся частью идентификатора.
+bool hasKeyword(const char *code, const char *keyword);
+
+// Проверяет, что фрагмент кода является концом цикла do...while
+// (содержит ключевое слово "while" и точку с запятой, которые не находятся внутри комментария)
+bool isDoWhileTail(const char *code);
+
+// Проверяет, что строка содержит заголовок цикла "for", "while" или "do",
+// который не находится внутри комментария и не является хвостом do...while.
+bool isLoopHeader(const char line[MAX_STR_LENGTH]);
+
+// Находит заголовок цикла.
+int findLoopHeader(const char text[MAX_STR_COUNT][MAX_STR_LENGTH], int strCount, int startLine);
+
+// Находит конец цикла.
+int findLoopEnd(const char text[MAX_STR_COUNT][MAX_STR_LENGTH], int strCount, int headerLine);
+
 /*! Находит во введенной программе первый встретившийся вложенный цикл.
 *
 * Дан текст программы на языке Си (многострочный текст).
@@ -28,7 +46,8 @@
 * \param[in] text - исходный текст программы.
 * \param[in] strCount - количество строк в исходном тексте.
 * \param[in] startLine - строка, с которой начинать выполнять поиск.
-* \return Индекс строки, в которой находится первый встретившийся вложенный цикл, или значение NO_NESTED_LOOPS, если таковой отсутствует.
+* \return Индекс строки, в которой находится первый встретившийся вложенный цикл,
+* или значение NO_NESTED_LOOPS, если таковой отсутствует.
 */
 int findFirstNestedLoop(const char text[MAX_STR_COUNT][MAX_STR_LENGTH], int strCount, int startLine);
 
